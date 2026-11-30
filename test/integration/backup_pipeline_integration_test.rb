@@ -7,7 +7,7 @@ require "test_helper"
 # Locally:
 #   docker run -d --rm -e POSTGRES_PASSWORD=postgres -p 55432:5432 postgres:17-alpine
 #   docker run -d --rm -e MINIO_ROOT_USER=minioadmin -e MINIO_ROOT_PASSWORD=minioadmin \
-#     -p 59000:9000 bitnami/minio
+#     -p 59000:9000 cgr.dev/chainguard/minio server /data
 #   INTEGRATION=1 PGPORT_INTEGRATION=55432 MINIO_PORT_INTEGRATION=59000 bin/rails test test/integration
 class BackupPipelineIntegrationTest < ActiveSupport::TestCase
   def self.runnable?

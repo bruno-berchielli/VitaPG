@@ -40,6 +40,14 @@ module Backups
       assert_includes argv, "--no-privileges"
     end
 
+    test "reads under row-level security only when the routine asks for it" do
+      assert_not_includes PgDumpCommand.new(@routine, output_path: "/tmp/x.dump").argv, "--enable-row-security"
+
+      @routine.enable_row_security = true
+
+      assert_includes PgDumpCommand.new(@routine, output_path: "/tmp/x.dump").argv, "--enable-row-security"
+    end
+
     test "a table listed in both exclusion fields produces no duplicate flags" do
       @routine.assign_attributes(tables_to_exclude: "cron.job", tables_to_exclude_data: "cron.job, audits")
       argv = PgDumpCommand.new(@routine, output_path: "/tmp/x.dump").argv

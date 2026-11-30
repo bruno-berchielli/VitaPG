@@ -18,6 +18,7 @@ module Backups
       cmd << "--jobs=#{routine.parallel_jobs}" if parallel?
       cmd << "--no-owner" if routine.no_owner
       cmd << "--no-privileges" if routine.no_privileges
+      cmd << "--enable-row-security" if routine.enable_row_security
 
       # Extension config tables (e.g. pg_cron's cron.job) ignore
       # --exclude-table and are only skipped via --exclude-table-data, so an
