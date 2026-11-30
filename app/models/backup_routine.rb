@@ -6,6 +6,7 @@
 #  id                     :integer          not null, primary key
 #  compression_level      :integer          default(6), not null
 #  cron                   :string           default("0 0 * * *"), not null
+#  enable_row_security    :boolean          default(FALSE), not null
 #  enabled                :boolean          default(TRUE), not null
 #  format                 :string           default("custom"), not null
 #  last_missed_alert_at   :datetime

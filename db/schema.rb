@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_30_190756) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_30_133644) do
   create_table "backup_logs", force: :cascade do |t|
     t.integer "backup_run_id", null: false
     t.datetime "created_at", null: false
@@ -26,6 +26,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_30_190756) do
     t.string "cron", default: "0 0 * * *", null: false
     t.integer "database_connection_id", null: false
     t.integer "destination_id", null: false
+    t.boolean "enable_row_security", default: false, null: false
     t.boolean "enabled", default: true, null: false
     t.string "format", default: "custom", null: false
     t.datetime "last_missed_alert_at"

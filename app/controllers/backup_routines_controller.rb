@@ -67,7 +67,7 @@ class BackupRoutinesController < ApplicationController
       name database_connection_id destination_id cron schedule_timezone
       format compression_level parallel_jobs retention_keep_last
       retention_max_age_days path_prefix tables_to_exclude
-      tables_to_exclude_data no_owner no_privileges enabled
+      tables_to_exclude_data no_owner no_privileges enable_row_security enabled
     ])
 
     # A routine may only reference resources inside the current workspace.
