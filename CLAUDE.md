@@ -13,7 +13,7 @@ VitaPG is an open-source, self-hosted PostgreSQL backup platform — a direct co
 
 This is an absolute "Boring Rails" app. Rails-way always, latest stable everything:
 
-- Ruby 4.0.1, Rails ~> 8.1 (match the versions used in ~/Git/edupass).
+- Ruby 4.0.10, Rails ~> 8.1 (match the versions used in ~/Git/edupass).
 - The Solid triad: **Solid Queue** (jobs, incl. recurring backup schedules), **Solid Cache**, **Solid Cable**. All flows must be persistent and resumable — no in-memory state that a restart loses.
 - SQLite for the app's own data (zero-dependency install); PostgreSQL is only the backup *target*.
 - Hotwire (Turbo + Stimulus). No SPA, no React.
