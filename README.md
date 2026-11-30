@@ -167,6 +167,8 @@ Everything is configured through environment variables (see `.env.example`):
 
 Requirements: Ruby (`.ruby-version`), Node (`.node-version`), Yarn, and PostgreSQL client tools on your PATH.
 
+With asdf, set `legacy_version_file = yes` in `~/.asdfrc` so it reads `.ruby-version` and `.node-version`.
+
 ```bash
 git clone https://github.com/bruno-berchielli/VitaPG.git
 cd VitaPG
