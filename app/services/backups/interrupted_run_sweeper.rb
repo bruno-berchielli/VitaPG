@@ -42,16 +42,24 @@ module Backups
     end
 
     # Runner works inside Dir.mktmpdir("vitapg-run-<id>-"), which only a hard
-    # kill leaves behind.
+    # kill leaves behind. A run created while the sweep is going (both are
+    # scheduled on the hour) is missing from the live ids yet may already have
+    # its directory by the glob, so one younger than STALE_AFTER is no orphan.
     def remove_orphan_workdirs
       live = BackupRun.in_progress.pluck(:id).to_set
 
       Dir.glob(File.join(Dir.tmpdir, "vitapg-run-*")).each do |dir|
         id = dir[/vitapg-run-(\d+)-/, 1]
-        next if id.nil? || live.include?(id.to_i)
+        next if id.nil? || live.include?(id.to_i) || recently_created?(dir)
 
         FileUtils.rm_rf(dir)
       end
+    end
+
+    def recently_created?(dir)
+      File.mtime(dir) > STALE_AFTER.ago
+    rescue Errno::ENOENT
+      true
     end
   end
 end
