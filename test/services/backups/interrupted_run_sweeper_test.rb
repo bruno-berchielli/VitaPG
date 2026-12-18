@@ -43,7 +43,7 @@ module Backups
       assert_not Dir.exist?(orphan_dir)
     end
 
-    test "keeps a fresh work directory of a run created after the live ids were read" do
+    test "keeps a fresh unlocked directory, which may belong to a run created after the live ids were read" do
       next_id = BackupRun.maximum(:id).to_i + 1
       dir = Dir.mktmpdir("vitapg-run-#{next_id}-").tap { |path| (@dirs ||= []) << path }
 
