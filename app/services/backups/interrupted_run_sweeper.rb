@@ -41,16 +41,16 @@ module Backups
       Rails.error.report(e, context: { backup_run_id: run.id }, source: "backups")
     end
 
-    # Runner works inside Dir.mktmpdir("vitapg-run-<id>-"), which only a hard
-    # kill leaves behind.
+    # A directory without a lock file comes from a worker older than
+    # Workdir's locks. Its run may have been created after the live ids were
+    # read, so it also has to be older than STALE_AFTER.
     def remove_orphan_workdirs
       live = BackupRun.in_progress.pluck(:id).to_set
 
-      Dir.glob(File.join(Dir.tmpdir, "vitapg-run-*")).each do |dir|
-        id = dir[/vitapg-run-(\d+)-/, 1]
-        next if id.nil? || live.include?(id.to_i)
-
-        FileUtils.rm_rf(dir)
+      Workdir.remove_orphans do |run_id, dir|
+        !live.include?(run_id) && File.mtime(dir) < STALE_AFTER.ago
+      rescue Errno::ENOENT
+        false
       end
     end
   end

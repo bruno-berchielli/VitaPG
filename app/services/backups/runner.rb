@@ -15,7 +15,7 @@ module Backups
     def call
       return false unless claim_run!
 
-      Dir.mktmpdir("vitapg-run-#{run.id}-") do |workdir|
+      Workdir.within(run.id) do |workdir|
         artifact = dump!(workdir)
         upload!(artifact)
       end

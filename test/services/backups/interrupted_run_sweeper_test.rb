@@ -34,13 +34,22 @@ module Backups
     test "removes work directories of runs that are no longer in progress" do
       live = @routine.runs.create!(status: :dumping, trigger: :manual, started_at: Time.current)
       finished = @routine.runs.create!(status: :failed, trigger: :manual)
-      live_dir = workdir_for(live)
-      orphan_dir = workdir_for(finished)
+      live_dir = age(workdir_for(live))
+      orphan_dir = age(workdir_for(finished))
 
       InterruptedRunSweeper.call
 
       assert Dir.exist?(live_dir)
       assert_not Dir.exist?(orphan_dir)
+    end
+
+    test "keeps a fresh unlocked directory, which may belong to a run created after the live ids were read" do
+      next_id = BackupRun.maximum(:id).to_i + 1
+      dir = Dir.mktmpdir("vitapg-run-#{next_id}-").tap { |path| (@dirs ||= []) << path }
+
+      InterruptedRunSweeper.call
+
+      assert Dir.exist?(dir)
     end
 
     test "removes the partial upload of a run killed while uploading" do
@@ -63,6 +72,12 @@ module Backups
 
     def workdir_for(run)
       Dir.mktmpdir("vitapg-run-#{run.id}-").tap { |dir| (@dirs ||= []) << dir }
+    end
+
+    def age(dir)
+      old = 2.hours.ago.to_time
+      File.utime(old, old, dir)
+      dir
     end
   end
 end
